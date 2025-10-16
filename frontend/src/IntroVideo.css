@@ -1,0 +1,139 @@
+/* 전체 */
+.intro-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: black;
+  z-index: 0;
+  transition: all 1s ease;
+}
+
+/* 영상 */
+.intro-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 3;
+  filter: brightness(1.15) contrast(1.1);
+  opacity: 1;
+  transition: opacity 1s ease;
+}
+
+/* 오버레이 */
+.intro-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 2;
+}
+
+/* 중앙 텍스트 */
+.intro-content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  color: #fff;
+  animation: fadeInUp 1.2s ease forwards;
+}
+
+.intro-title {
+  font-size: 50px;
+  font-weight: 800;
+  background: linear-gradient(to right, #ff4d4d, #ff884d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+.intro-subtitle {
+  font-size: 20px;
+  opacity: 0.9;
+  margin-bottom: 40px;
+}
+
+/* 버튼 */
+.intro-button {
+  font-size: 20px;
+  font-weight: 700;
+  padding: 14px 36px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  background: linear-gradient(90deg, #ff4d4d, #ff884d);
+  color: #fff;
+  letter-spacing: 1px;
+  box-shadow: 0 0 20px rgba(255, 80, 50, 0.6);
+  transition: all 0.3s ease;
+}
+.intro-button:hover {
+  background: linear-gradient(90deg, #ff3333, #ff7733);
+  transform: scale(1.05);
+}
+
+/* 문 */
+.door {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 4;
+  overflow: hidden;
+  transform: translateX(0);
+  transition: transform 1.5s ease-in-out;
+}
+.left-door {
+  left: 0;
+  transform-origin: left center;
+}
+.right-door {
+  right: 0;
+  transform-origin: right center;
+}
+
+/* 붉은 빛 */
+.door-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 100, 60, 0.15),
+    rgba(0, 0, 0, 0.6)
+  );
+  mix-blend-mode: screen;
+}
+
+/* 문 열림 */
+.door-open .left-door {
+  transform: translateX(-100%);
+}
+.door-open .right-door {
+  transform: translateX(100%);
+}
+
+/* 등장 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 페이드아웃 */
+.intro-container.door-open .intro-content {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+

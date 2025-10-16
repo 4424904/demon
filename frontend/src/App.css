@@ -1,0 +1,480 @@
+/* =========================
+🎬 인트로 섹션
+========================= */
+.intro-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: black;
+  z-index: 0;
+  transition: all 1s ease;
+}
+
+.intro-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 3;
+  filter: brightness(1.15) contrast(1.1);
+  opacity: 1;
+  transition: opacity 1s ease;
+}
+
+.intro-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 2;
+}
+
+.intro-content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  color: #fff;
+  animation: fadeInUp 1.2s ease forwards;
+}
+
+.intro-title {
+  font-size: 50px;
+  font-weight: 800;
+  background: linear-gradient(to right, #ff4d4d, #ff884d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+.intro-subtitle {
+  font-size: 20px;
+  opacity: 0.9;
+  margin-bottom: 40px;
+}
+
+.intro-button {
+  font-size: 20px;
+  font-weight: 700;
+  padding: 14px 36px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  background: linear-gradient(90deg, #ff4d4d, #ff884d);
+  color: #fff;
+  letter-spacing: 1px;
+  box-shadow: 0 0 20px rgba(255, 80, 50, 0.6);
+  transition: all 0.3s ease;
+}
+.intro-button:hover {
+  background: linear-gradient(90deg, #ff3333, #ff7733);
+  transform: scale(1.05);
+}
+
+/* 문 열림 효과 */
+.door {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 4;
+  overflow: hidden;
+  transform: translateX(0);
+  transition: transform 1.5s ease-in-out;
+}
+.left-door { left: 0; transform-origin: left center; }
+.right-door { right: 0; transform-origin: right center; }
+
+.door-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 100, 60, 0.15), rgba(0, 0, 0, 0.6));
+  mix-blend-mode: screen;
+}
+
+.door-open .left-door { transform: translateX(-100%); }
+.door-open .right-door { transform: translateX(100%); }
+
+.intro-container.door-open .intro-content {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+/* 등장 애니메이션 */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  .intro-title { font-size: 36px; }
+  .intro-subtitle { font-size: 16px; margin-bottom: 30px; }
+  .intro-button { font-size: 16px; padding: 12px 28px; }
+}
+
+/* =========================
+💬 챗봇 UI 섹션
+========================= */
+.chatbot-container {
+  font-family: "Noto Sans KR", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding-left: 60px;
+  color: #fff;
+  overflow: hidden;
+  position: relative;
+  transition: background 1s ease, color 1s ease;
+}
+
+/* 챗 영역 */
+.chat-ui {
+  width: 90%;
+  max-width: 420px;
+  height: 75vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px 18px 25px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  border-radius: 18px;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.5);
+  margin-bottom: 40px;
+  z-index: 5;
+}
+
+/* Q&A 영역 */
+.qna-container {
+  width: 100%;
+  height: 38vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+  border-radius: 16px;
+  padding: 14px 18px 20px;
+  color: #fff;
+  margin-bottom: 10px;
+}
+.qna-container::-webkit-scrollbar { width: 8px; }
+.qna-container::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 120, 120, 0.4);
+  border-radius: 4px;
+}
+
+/* 입력창 */
+.input-area {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  padding: 10px 12px;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+textarea {
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 15px;
+  color: #ffeeee;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1.5px solid #ff8888;
+  border-radius: 10px;
+  resize: none;
+  outline: none;
+}
+button {
+  background: linear-gradient(to right, #ff5555, #ff9966);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+button:hover { transform: scale(1.05); }
+
+/* 메시지 카드 */
+.qna-card {
+  border-radius: 14px;
+  padding: 12px 16px;
+  animation: fadeInUp 0.4s ease;
+}
+.qna-card.user {
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 4px solid #ff9966;
+}
+.qna-card.bot {
+  background: rgba(255, 80, 80, 0.15);
+  border-left: 4px solid #ff5555;
+}
+.qna-header {
+  font-weight: 600;
+  color: #ffb0a0;
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+.qna-body p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+/* 헤더 */
+header {
+  text-align: center;
+  margin-bottom: 8px;
+  opacity: 0.9;
+}
+header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(255, 120, 120, 0.7);
+}
+header p {
+  font-size: 14px;
+  color: #ffbfbf;
+}
+
+/* 페이드 효과 */
+.fade-transition { animation: fadeInSmooth 0.8s ease; }
+@keyframes fadeInSmooth {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================
+⚡ 캐릭터 효과
+========================= */
+
+/* 아카자 */
+.shake { animation: shakeEffect 0.7s ease-in-out; }
+@keyframes shakeEffect {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-10px, 5px) rotate(-2deg); }
+  40% { transform: translate(8px, -4px) rotate(2deg); }
+  60% { transform: translate(-6px, 3px) rotate(-1deg); }
+  80% { transform: translate(6px, -2px) rotate(1deg); }
+}
+.akaza-effect::before,
+.akaza-effect::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.akaza-effect::before {
+  background: radial-gradient(circle, rgba(255, 60, 60, 0.25) 0%, transparent 70%);
+  animation: akazaRedAura 1.4s ease-in-out infinite alternate;
+  mix-blend-mode: screen;
+}
+.akaza-effect::after {
+  background: radial-gradient(circle, rgba(0, 140, 255, 0.25) 0%, transparent 70%);
+  animation: akazaBlueAura 1.8s ease-in-out infinite alternate;
+  mix-blend-mode: screen;
+}
+@keyframes akazaRedAura {
+  0% { opacity: 0.4; transform: scale(1); filter: blur(20px); }
+  100% { opacity: 0.8; transform: scale(1.08); filter: blur(40px); }
+}
+@keyframes akazaBlueAura {
+  0% { opacity: 0.3; transform: scale(1.05); filter: blur(15px); }
+  100% { opacity: 0.6; transform: scale(1.15); filter: blur(35px); }
+}
+
+/* 아카자 오의 영상 오버레이 */
+.akaza-video-overlay {
+  position: fixed;
+  inset: 0;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeInOut 4.5s ease-in-out forwards;
+}
+
+.akaza-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+
+/* 젠이츠 (부드러운 지속 번쩍임) */
+.zenitsu-flash {
+  animation: thunderFlash 2.8s infinite ease-in-out;
+  filter: brightness(0.95) contrast(1.1) saturate(1.2);
+}
+
+@keyframes thunderFlash {
+  0%   { filter: brightness(1) saturate(1.1); }
+  25%  { filter: brightness(1.4) saturate(1.3); }
+  50%  { filter: brightness(0.9) saturate(1.1); }
+  75%  { filter: brightness(1.3) saturate(1.2); }
+  100% { filter: brightness(1) saturate(1.1); }
+}
+
+
+/* 렌고쿠 (부드러운 불꽃 깜박임) */
+.rengoku-flames {
+  animation: rengokuFlash 4s infinite ease-in-out;
+  filter: brightness(0.95) contrast(1.05) saturate(1.2);
+}
+
+@keyframes rengokuFlash {
+  0%   { filter: brightness(0.9) saturate(1.1); }
+  25%  { filter: brightness(1.2) saturate(1.3); }
+  50%  { filter: brightness(1) saturate(1.2); }
+  75%  { filter: brightness(1.15) saturate(1.3); }
+  100% { filter: brightness(0.9) saturate(1.1); }
+}
+
+
+.rengoku-flames::before,
+.rengoku-flames::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.rengoku-flames::before {
+  background: repeating-linear-gradient(
+    to top,
+    rgba(255, 80, 0, 0.15),
+    rgba(255, 120, 0, 0.2) 15px,
+    transparent 40px
+  );
+  animation: flameRise 3.5s infinite linear;
+  mix-blend-mode: screen;
+}
+.rengoku-flames::after {
+  background: radial-gradient(circle at 50% 100%, rgba(255, 150, 0, 0.3), transparent 70%);
+  animation: flamePulse 2s infinite ease-in-out alternate;
+  mix-blend-mode: lighten;
+}
+@keyframes flameRise {
+  0% { background-position: 0 100%; opacity: 0.5; }
+  100% { background-position: 0 0; opacity: 1; }
+}
+@keyframes flamePulse {
+  0% { opacity: 0.4; transform: scale(1); filter: blur(20px); }
+  100% { opacity: 0.8; transform: scale(1.1); filter: blur(30px); }
+}
+
+/* 렌고쿠 초필살기 (1회 폭발 효과) */
+.rengoku-burst {
+  animation: rengokuBurst 1.8s ease-in-out forwards;
+}
+
+@keyframes rengokuBurst {
+  0% { filter: brightness(1); opacity: 0.8; }
+  20% { filter: brightness(3); opacity: 1; }
+  50% { filter: brightness(1.8); }
+  80% { filter: brightness(1.3); opacity: 0.9; }
+  100% { filter: brightness(1); opacity: 1; }
+}
+
+/* =========================
+🎞 전환 효과
+========================= */
+.transition-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: black;
+}
+.transition-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+}
+.fade-in { animation: fadeIn 1.5s ease forwards; }
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.split-effect {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+.split-left,
+.split-right {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  transition: transform 1.5s ease-in-out;
+}
+.split-left { left: 0; transform: translateX(0); }
+.split-right { right: 0; transform: translateX(0); }
+.split-effect .split-left { animation: splitLeft 1.5s forwards; }
+.split-effect .split-right { animation: splitRight 1.5s forwards; }
+@keyframes splitLeft { to { transform: translateX(-100%); } }
+@keyframes splitRight { to { transform: translateX(100%); } }
+
+/* 캐릭터별 색상 */
+.split-effect.akaza .split-left,
+.split-effect.akaza .split-right {
+  box-shadow: 0 0 40px rgba(255, 0, 0, 0.5) inset;
+}
+.split-effect.rengoku .split-left,
+.split-effect.rengoku .split-right {
+  box-shadow: 0 0 40px rgba(255, 120, 0, 0.5) inset;
+}
+.split-effect.zenitsu .split-left,
+.split-effect.zenitsu .split-right {
+  box-shadow: 0 0 40px rgba(255, 255, 0, 0.4) inset;
+}
+
+/* 오의 영상 공통 */
+.akaza-video-overlay,
+.rengoku-video-overlay,
+.zenitsu-video-overlay {
+  position: fixed;
+  inset: 0;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeInOut 5s ease-in-out forwards;
+}
+
+.akaza-video, .rengoku-video, .zenitsu-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

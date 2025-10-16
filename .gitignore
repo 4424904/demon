@@ -1,0 +1,212 @@
+# ===================================
+# 하이미디어 카카오톡 RAG 프로젝트
+# React + Spring Boot + FastAPI
+# ===================================
+
+# ===================================
+# 공통 - 운영체제 관련
+# ===================================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+*~
+.directory
+
+# ===================================
+# 공통 - IDE 관련
+# ===================================
+# VSCode
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Eclipse
+.classpath
+.project
+.settings/
+bin/
+
+# ===================================
+# Python / FastAPI (rag/)
+# ===================================
+# 가상환경
+flask/venv/
+flask/.venv/
+flask/env/
+flask/ENV/
+
+# Python 컴파일 파일
+flask/__pycache__/
+flask/*.py[cod]
+flask/*$py.class
+flask/*.so
+
+# 환경 변수 (중요!)
+flask/.env
+flask/.env.local
+
+# Jupyter Notebook
+flask/*.ipynb_checkpoints/
+flask/.ipynb_checkpoints
+
+# 테스트 관련
+rag/.pytest_cache/
+rag/.coverage
+rag/htmlcov/
+
+# 로그 파일
+rag/*.log
+
+# ===================================
+# Spring Boot (backend/)
+# ===================================
+# Gradle
+backend/.gradle/
+backend/build/
+backend/gradle/
+backend/gradlew
+backend/gradlew.bat
+
+# Spring Boot
+backend/out/
+backend/target/
+backend/*.jar
+backend/*.war
+backend/*.ear
+
+# application.properties 백업
+backend/src/main/resources/application-*.properties
+!backend/src/main/resources/application.properties
+
+# 로그
+backend/*.log
+backend/logs/
+
+# ===================================
+# React (frontend/)
+# ===================================
+# dependencies
+frontend/node_modules/
+
+# 빌드 결과물
+frontend/build/
+frontend/dist/
+
+# 테스트 커버리지
+frontend/coverage/
+
+# 로그
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/.pnpm-debug.log*
+
+# 환경 변수
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# misc
+frontend/.DS_Store
+
+# ===================================
+# 프로젝트 루트 - Python/Jupyter 관련
+# ===================================
+# 가상환경 (루트)
+.venv/
+venv/
+env/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+
+# ===================================
+# 문서 및 로그
+# ===================================
+# 로그 파일
+*.log
+
+# 임시 파일
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# ===================================
+# Git 관련
+# ===================================
+# Git conflict backup files
+*.orig
+
+# ===================================
+# 보안 - 절대 커밋하면 안 되는 파일들
+# ===================================
+# API 키 및 비밀키
+**/secrets.json
+**/credentials.json
+**/.env
+**/.env.*
+!**/.env.example
+
+# 개인 정보
+**/personal_data/
+**/private/
+
+# 데이터베이스 파일
+*.sqlite
+*.sqlite3
+*.db
+
+# ===================================
+# 예외 (커밋해야 하는 파일들)
+# ===================================
+# .env.example 파일은 커밋
+!.env.example
+!rag/.env.example
+
+# README 등 문서는 커밋
+!README.md
+!**/README.md
+!**/SETUP.md
+
+# Gradle wrapper는 커밋 (선택사항)
+# !backend/gradlew
+# !backend/gradlew.bat
+# !backend/gradle/wrapper/
+
+# ===================================
+# 대용량 파일 (선택사항)
+# ===================================
+
+# 채팅 로그
+chat_log/
